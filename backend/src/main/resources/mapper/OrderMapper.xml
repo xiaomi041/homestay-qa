@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homestay.order.mapper.OrderMapper">
+    <resultMap id="BaseResultMap" type="com.homestay.order.entity.Order">
+        <id column="id" property="id"/>
+        <result column="order_no" property="orderNo"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="landlord_id" property="landlordId"/>
+        <result column="property_id" property="propertyId"/>
+        <result column="check_in_date" property="checkInDate"/>
+        <result column="check_out_date" property="checkOutDate"/>
+        <result column="nights" property="nights"/>
+        <result column="guest_count" property="guestCount"/>
+        <result column="total_price" property="totalPrice"/>
+        <result column="base_price" property="basePrice"/>
+        <result column="cleaning_fee" property="cleaningFee"/>
+        <result column="service_fee" property="serviceFee"/>
+        <result column="discount_amount" property="discountAmount"/>
+        <result column="pay_amount" property="payAmount"/>
+        <result column="status" property="status"/>
+        <result column="cancel_reason" property="cancelReason"/>
+        <result column="cancel_time" property="cancelTime"/>
+        <result column="pay_time" property="payTime"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, order_no, tenant_id, landlord_id, property_id,
+        check_in_date, check_out_date, nights, guest_count,
+        total_price, base_price, cleaning_fee, service_fee,
+        discount_amount, pay_amount, status,
+        cancel_reason, cancel_time, pay_time, remark,
+        create_time, update_time
+    </sql>
+</mapper>

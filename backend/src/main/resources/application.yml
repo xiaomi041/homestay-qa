@@ -1,0 +1,67 @@
+﻿server:
+  port: 8088
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: homestay-boot
+  profiles:
+    active: dev
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/project_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowMultiQueries=true&useSSL=false&rewriteBatchedStatements=true
+    username: root
+    password: 041996
+    hikari:
+      minimum-idle: 1
+      maximum-pool-size: 5
+
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 3000
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.homestay.**.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    cache-enabled: false
+  global-config:
+    db-config:
+      table-format: "`{0}`"
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+jwt:
+  secret: HomestayBookingSecretKey2024VeryLongSecureStringForHS512Algorithm
+  expiration: 86400000
+
+knife4j:
+  enable: true
+  production: false
+  setting:
+    language: zh-CN
+    enable-footer: false
+
+logging:
+  level:
+    com.homestay: debug
+    org.springframework.security: warn
+    com.baomidou: debug

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homestay.property.mapper.PropertyMapper">
+    <resultMap id="BaseResultMap" type="com.homestay.property.entity.Property">
+        <id column="id" property="id"/>
+        <result column="landlord_id" property="landlordId"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="province" property="province"/>
+        <result column="city" property="city"/>
+        <result column="district" property="district"/>
+        <result column="address_detail" property="addressDetail"/>
+        <result column="lng" property="lng"/>
+        <result column="lat" property="lat"/>
+        <result column="cover_image" property="coverImage"/>
+        <result column="images" property="images"/>
+        <result column="property_type" property="propertyType"/>
+        <result column="max_guests" property="maxGuests"/>
+        <result column="bedroom_count" property="bedroomCount"/>
+        <result column="bed_count" property="bedCount"/>
+        <result column="bathroom_count" property="bathroomCount"/>
+        <result column="square_meters" property="squareMeters"/>
+        <result column="base_price" property="basePrice"/>
+        <result column="status" property="status"/>
+        <result column="audit_msg" property="auditMsg"/>
+        <result column="audit_time" property="auditTime"/>
+        <result column="auditor_id" property="auditorId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, landlord_id, title, description, province, city, district,
+        address_detail, lng, lat, cover_image, images, property_type,
+        max_guests, bedroom_count, bed_count, bathroom_count, square_meters,
+        base_price, status, audit_msg, audit_time, auditor_id,
+        create_time, update_time
+    </sql>
+</mapper>

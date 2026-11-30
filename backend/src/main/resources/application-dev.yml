@@ -1,0 +1,17 @@
+﻿spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/homestay_booking?useUnicode=true&characterEncoding=utf-8
+    username: root
+    password: 041996
+  # 下面这一段就是新增的Redis配置，缩进必须和datasource保持一致
+  redis:
+    host: localhost
+    port: 6379
+    password:
+    database: 0
+
+logging:
+  level:
+    com.homestay: debug
+    org.springframework.security: info

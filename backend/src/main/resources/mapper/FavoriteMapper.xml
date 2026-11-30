@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homestay.favorite.mapper.FavoriteMapper">
+    <resultMap id="BaseResultMap" type="com.homestay.favorite.entity.Favorite">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="property_id" property="propertyId"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+</mapper>

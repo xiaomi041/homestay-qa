@@ -1,0 +1,10 @@
+﻿.venv/
+_tools/
+_sql/
+backend/target/
+backend/app.log
+backend/*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/api/reports/
