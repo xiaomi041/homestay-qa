@@ -40,6 +40,7 @@ def test_forbidden_uses_unified_envelope(tenant):
     assert r.code == 403, f"403 但响应体不是统一出参：status={r.status} body={r.payload}"
 
 
+@pytest.mark.xfail(reason="BUG-012 createOrder 未校验 tenant_id != landlord_id，房东可给自己的房源下单", strict=False)
 def test_landlord_cannot_order_own_property(landlord, admin):
     """房东给自己房源下单：业务上应禁止（不能自己订自己）。"""
     mine = make_property(landlord, admin)

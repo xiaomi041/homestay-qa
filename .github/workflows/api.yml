@@ -40,7 +40,7 @@ jobs:
 
       - name: 建表（13 张表）
         run: |
-          mysql -h 127.0.0.1 -P 3306 -uroot -p041996 homestay_booking < backend/src/main/resources/schema-mysql.sql
+          mysql -h 127.0.0.1 -P 3306 -uroot -p041996 homestay_booking < db/schema.sql
           mysql -h 127.0.0.1 -P 3306 -uroot -p041996 homestay_booking -e "show tables;"
 
       - uses: actions/setup-java@v4

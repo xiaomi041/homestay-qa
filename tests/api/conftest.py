@@ -164,8 +164,12 @@ def scalar(db, sql: str, args: tuple = ()):
     return list(rows[0].values())[0]
 
 
-def _seed_calendar(pid: int, price: float, stock: int = 20, start_days: int = 40, end_days: int = 200) -> None:
-    """直接用 SQL 预置日历，避免 setup 阶段发上百次 HTTP。"""
+def _seed_calendar(pid: int, price: float, stock: int = 20, start_days: int = 1, end_days: int = 200) -> None:
+    """直接用 SQL 预置日历，避免 setup 阶段发上百次 HTTP。
+
+    默认从明天开始铺到 200 天后：用例里常用的 days(3)~days(30) 必须落在
+    已预置区间内，否则会踩 BUG-001（未配日历下单 500），本地残留数据会掩盖这个坑。
+    """
     conn = pymysql.connect(host=DB["host"], port=DB["port"], user=DB["user"],
                            password=DB["password"], database=DB["database"], charset="utf8mb4")
     try:
