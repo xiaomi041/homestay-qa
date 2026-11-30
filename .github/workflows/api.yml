@@ -1,0 +1,92 @@
+name: api-tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  api:
+    name: 接口自动化（MySQL + Redis + 后端）
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: "041996"
+          MYSQL_DATABASE: homestay_booking
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -p041996 --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=30
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 建表（13 张表）
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -uroot -p041996 homestay_booking < backend/src/main/resources/schema-mysql.sql
+          mysql -h 127.0.0.1 -P 3306 -uroot -p041996 homestay_booking -e "show tables;"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "8"
+          cache: maven
+
+      - name: 构建后端
+        working-directory: backend
+        run: mvn -B -DskipTests package
+
+      - name: 启动后端并等待就绪
+        run: |
+          nohup java -jar backend/target/homestay-boot-1.0.0.jar --spring.profiles.active=dev > backend/app.log 2>&1 &
+          echo "jar 已启动，等待健康检查…"
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8088/api/public/properties || true)
+            if [ "$code" = "200" ]; then
+              echo "第 ${i} 次探测：200，后端就绪"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "后端未在 180 秒内就绪，最后 80 行日志："
+          tail -n 80 backend/app.log
+          exit 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装测试依赖
+        run: pip install -r requirements.txt
+
+      - name: 跑接口用例
+        env:
+          HOMESTAY_BASE: http://127.0.0.1:8088
+          HOMESTAY_DB_HOST: 127.0.0.1
+          HOMESTAY_DB_PASSWORD: "041996"
+        run: pytest tests/api -q
+
+      - name: 失败时上传后端日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-log
+          path: backend/app.log
+          if-no-files-found: warn
