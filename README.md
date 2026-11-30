@@ -1,5 +1,7 @@
 # homestay-qa：民宿租房系统接口测试
 
+![api-tests](https://github.com/xiaomi041/homestay-qa/actions/workflows/api.yml/badge.svg)
+
 被测系统是一个开源民宿预订后端（Spring Boot 3 + MyBatis-Plus + MySQL + Redis + JWT），
 本地起在 `http://127.0.0.1:8088`。本仓库是它的**接口自动化测试**：53 条用例、12 个缺陷、一套可直接复跑的环境脚本。
 
